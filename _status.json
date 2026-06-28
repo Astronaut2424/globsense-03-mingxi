@@ -1,0 +1,9 @@
+{
+  "status": "built",
+  "worker_model": "claude-opus-4-7",
+  "session_url": null,
+  "updated_at": "2026-06-28T12:30:00.000000Z",
+  "build_time_seconds": null,
+  "needs_review": false,
+  "notes": "Single-file cinematic long-scroll. 6 sections per brief: hero (animated ink-wash), Wuyi mountain scrollytell w/ inline SVG mist, Mayfair room (3-frame grid + pull-quote), AI sommelier (6 hardcoded moods × tea/ritual/reason), 12-tea poetic menu, reservations widget (date/party popovers, ritual length toggles). Palette: midnight green/black + gold leaf. Cormorant + Noto Serif SC bilingual. No backend."
+}

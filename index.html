@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>明溪 Mingxi · a tea house, in conversation with London</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../_shared/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mx-ink: #07100C;            /* midnight green-black */
+    --mx-ink-deep: #030806;
+    --mx-ink-mid: #0D1A14;
+    --mx-ink-soft: #122218;
+    --mx-jade: #1F3A2C;
+    --mx-gold: #C8A35C;
+    --mx-gold-soft: #8C7341;
+    --mx-gold-bright: #E8C68A;
+    --mx-cream: #EDE3CE;
+    --mx-paper: #D9CDB1;
+    --mx-line: rgba(200,163,92,0.18);
+    --mx-line-soft: rgba(237,227,206,0.08);
+    --mx-ease: cubic-bezier(0.22,1,0.36,1);
+  }
+
+  html,body{
+    background: var(--mx-ink);
+    color: var(--mx-cream);
+    font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body{ overflow-x:hidden; }
+  *{ box-sizing: border-box; }
+
+  ::selection { background: var(--mx-gold); color: var(--mx-ink-deep); }
+
+  /* Typography */
+  .cn{ font-family: 'Noto Serif SC', 'Songti SC', serif; font-weight: 400; }
+  .display{ font-family: 'Cormorant Garamond', serif; font-weight: 300; letter-spacing: 0.01em; }
+  .micro{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--mx-gold);
+    font-weight: 400;
+  }
+  .ui{ font-family: 'Inter', sans-serif; font-weight: 300; letter-spacing: 0.02em; }
+
+  /* Sections */
+  section{
+    min-height: 100vh;
+    padding: 8vh 6vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  section + section { border-top: 1px solid var(--mx-line); }
+
+  /* ─────────── HERO ─────────── */
+  .hero{
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(31,58,44,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(200,163,92,0.08) 0%, transparent 50%),
+      var(--mx-ink-deep);
+    text-align: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero::before{
+    /* ink-wash */
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 20% 60%, rgba(13,26,20,0.9) 0%, transparent 30%),
+      radial-gradient(circle at 70% 40%, rgba(237,227,206,0.04) 0%, transparent 25%),
+      radial-gradient(circle at 30% 20%, rgba(31,58,44,0.5) 0%, transparent 35%);
+    filter: blur(20px);
+    animation: drift 28s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+  .hero::after{
+    /* grain */
+    content:"";
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.89 0 0 0 0 0.81 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.5;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 1;
+  }
+  @keyframes drift {
+    0%{ transform: translate(0,0) scale(1); }
+    100%{ transform: translate(-30px, 20px) scale(1.08); }
+  }
+  .hero > *{ position: relative; z-index: 2; }
+
+  .hero .micro{ margin-bottom: 4vh; opacity: 0; animation: fadeIn 2s var(--mx-ease) 0.4s forwards; }
+  .hero .title-cn{
+    font-size: clamp(120px, 18vw, 280px);
+    line-height: 0.95;
+    letter-spacing: 0.08em;
+    color: var(--mx-cream);
+    font-weight: 400;
+    text-shadow: 0 0 80px rgba(200,163,92,0.15);
+    margin: 0;
+    opacity: 0; animation: fadeUp 2.4s var(--mx-ease) 0.8s forwards;
+  }
+  .hero .rule{
+    width: 80px; height: 1px;
+    background: var(--mx-gold);
+    margin: 5vh auto 3vh;
+    opacity: 0; animation: scaleIn 1.6s var(--mx-ease) 2s forwards;
+    transform-origin: center;
+  }
+  .hero .title-en{
+    font-style: italic;
+    font-size: clamp(18px, 2.2vw, 28px);
+    color: var(--mx-paper);
+    letter-spacing: 0.04em;
+    font-weight: 300;
+    max-width: 620px;
+    opacity: 0; animation: fadeUp 2s var(--mx-ease) 2.4s forwards;
+  }
+  .hero .tag-line{
+    position: absolute;
+    bottom: 6vh;
+    left: 50%; transform: translateX(-50%);
+    opacity: 0; animation: fadeIn 2s var(--mx-ease) 3.2s forwards;
+  }
+  .hero .scroll-hint{
+    position: absolute;
+    bottom: 6vh; right: 6vw;
+    writing-mode: vertical-rl;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--mx-gold-soft);
+    text-transform: uppercase;
+    opacity: 0; animation: fadeIn 2s var(--mx-ease) 3.6s forwards;
+  }
+  .hero .scroll-hint::after{
+    content:""; display:block;
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--mx-gold), transparent);
+    margin: 16px auto 0;
+    animation: scrollPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes fadeUp { from { transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scaleIn { to { opacity: 1; transform: scaleX(1); } from { transform: scaleX(0); } }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(0.3); transform-origin: top; opacity: 0.3; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  /* ─────────── MOUNTAIN ─────────── */
+  .mountain{
+    background: var(--mx-ink-deep);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+    padding: 12vh 6vw;
+  }
+  .mountain .visual{
+    aspect-ratio: 3/4;
+    background:
+      linear-gradient(180deg, rgba(7,16,12,0.6) 0%, transparent 30%, transparent 70%, rgba(7,16,12,0.85) 100%),
+      linear-gradient(180deg, #1a2d22 0%, #0d1814 100%);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--mx-line);
+  }
+  /* Mountain silhouette SVG */
+  .mountain .visual::before{
+    content:"";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='m1' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23223d2e'/><stop offset='100%' stop-color='%23080f0c'/></linearGradient><linearGradient id='m2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23162820'/><stop offset='100%' stop-color='%23050908'/></linearGradient></defs><rect width='400' height='600' fill='%23050a08'/><path d='M0 380 Q60 300 120 340 T240 280 T380 320 L400 600 L0 600 Z' fill='url(%23m2)' opacity='0.85'/><path d='M0 460 Q80 400 160 430 T320 380 T400 410 L400 600 L0 600 Z' fill='url(%23m1)'/><circle cx='280' cy='180' r='38' fill='%23ede3ce' opacity='0.08'/><path d='M0 250 Q100 240 200 250 T400 240' stroke='%23ede3ce' stroke-width='0.5' fill='none' opacity='0.15'/><path d='M0 270 Q120 258 240 270 T400 265' stroke='%23ede3ce' stroke-width='0.5' fill='none' opacity='0.1'/></svg>");
+    background-size: cover;
+  }
+  .mountain .visual::after{
+    /* drifting mist */
+    content:"";
+    position: absolute; left: 0; right: 0; top: 35%; height: 30%;
+    background: linear-gradient(180deg, transparent, rgba(237,227,206,0.06) 50%, transparent);
+    animation: mist 14s ease-in-out infinite alternate;
+    filter: blur(8px);
+  }
+  @keyframes mist {
+    0% { transform: translateX(-10%); opacity: 0.4; }
+    100% { transform: translateX(10%); opacity: 0.9; }
+  }
+  .mountain .copy .micro{ display: block; margin-bottom: 3vh; }
+  .mountain h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.05;
+    color: var(--mx-cream);
+    margin: 0 0 4vh;
+    font-style: italic;
+  }
+  .mountain h2 .cn{
+    display: block;
+    font-style: normal;
+    font-size: 0.55em;
+    color: var(--mx-gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5vh;
+    font-weight: 300;
+  }
+  .mountain p{
+    font-size: 19px;
+    color: var(--mx-paper);
+    max-width: 460px;
+    margin: 0 0 3vh;
+    line-height: 1.75;
+  }
+  .mountain p .accent{ color: var(--mx-gold); font-style: italic; }
+  .mountain .footnote{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--mx-gold-soft);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 4vh;
+    padding-top: 3vh;
+    border-top: 1px solid var(--mx-line);
+    max-width: 320px;
+  }
+
+  /* ─────────── ROOM ─────────── */
+  .room{
+    background: var(--mx-ink-mid);
+    padding: 12vh 6vw;
+  }
+  .room .header{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8vh;
+    flex-wrap: wrap;
+    gap: 3vh;
+  }
+  .room h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    margin: 0;
+  }
+  .room h2 .cn{
+    display: block;
+    font-style: normal;
+    color: var(--mx-gold);
+    font-size: 0.4em;
+    letter-spacing: 0.15em;
+    margin-bottom: 2vh;
+  }
+  .room .header p{
+    max-width: 420px;
+    font-size: 17px;
+    color: var(--mx-paper);
+    margin: 0;
+    line-height: 1.7;
+  }
+  .room .grid{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 320px 220px;
+    gap: 16px;
+  }
+  .room .frame{
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--mx-line);
+  }
+  .room .frame .caption{
+    position: absolute;
+    bottom: 14px; left: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mx-cream);
+    background: rgba(7,16,12,0.7);
+    backdrop-filter: blur(6px);
+    padding: 6px 10px;
+    border: 1px solid var(--mx-line);
+  }
+  .frame-1{ grid-row: 1 / span 2; }
+  .frame-1 .art{
+    width:100%; height:100%;
+    background:
+      linear-gradient(135deg, rgba(7,16,12,0.4) 0%, transparent 50%, rgba(7,16,12,0.5) 100%),
+      linear-gradient(180deg, #2a1f14 0%, #1a1209 50%, #0d0805 100%);
+    position: relative;
+  }
+  .frame-1 .art::before{
+    content:"";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000'><rect width='800' height='1000' fill='%23161009'/><g opacity='0.6'><rect x='100' y='200' width='600' height='8' fill='%23c8a35c' opacity='0.15'/><rect x='100' y='480' width='600' height='8' fill='%23c8a35c' opacity='0.12'/><rect x='100' y='760' width='600' height='8' fill='%23c8a35c' opacity='0.1'/><rect x='200' y='100' width='8' height='800' fill='%23c8a35c' opacity='0.08'/><rect x='400' y='100' width='8' height='800' fill='%23c8a35c' opacity='0.12'/><rect x='600' y='100' width='8' height='800' fill='%23c8a35c' opacity='0.08'/></g><circle cx='400' cy='520' r='80' fill='none' stroke='%23c8a35c' stroke-width='1' opacity='0.3'/><circle cx='400' cy='520' r='50' fill='%231a1209' opacity='0.8'/><circle cx='400' cy='520' r='30' fill='%232a1f14'/><ellipse cx='400' cy='530' rx='20' ry='5' fill='%23c8a35c' opacity='0.4'/></svg>");
+    background-size: cover;
+    background-position: center;
+  }
+  .frame-2 .art{
+    width:100%; height:100%;
+    background:
+      linear-gradient(180deg, rgba(7,16,12,0.3), rgba(7,16,12,0.6)),
+      linear-gradient(135deg, #2d2418 0%, #1a1410 100%);
+    position: relative;
+  }
+  .frame-2 .art::before{
+    content:"";
+    position: absolute; inset:0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23211a11'/><g stroke='%23c8a35c' stroke-width='0.5' fill='none' opacity='0.5'><path d='M0 100 Q100 80 200 100 T400 100'/><path d='M0 140 Q100 120 200 140 T400 140'/><path d='M0 180 Q100 160 200 180 T400 180'/></g><rect x='50' y='40' width='30' height='220' fill='%2316110a' opacity='0.8'/><rect x='320' y='40' width='30' height='220' fill='%2316110a' opacity='0.8'/><circle cx='200' cy='150' r='40' fill='%23c8a35c' opacity='0.1'/></svg>");
+    background-size: cover;
+  }
+  .frame-3 .art{
+    width:100%; height:100%;
+    background:
+      linear-gradient(135deg, #1a2418 0%, #0a1108 100%);
+    position: relative;
+  }
+  .frame-3 .art::before{
+    content:"";
+    position: absolute; inset:0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'><rect width='400' height='220' fill='%230f1810'/><ellipse cx='200' cy='160' rx='120' ry='30' fill='%23c8a35c' opacity='0.08'/><path d='M120 160 Q200 110 280 160' stroke='%23ede3ce' stroke-width='1' fill='none' opacity='0.4'/><path d='M140 160 Q200 130 260 160' stroke='%23ede3ce' stroke-width='0.5' fill='none' opacity='0.6'/><circle cx='200' cy='100' r='4' fill='%23ede3ce' opacity='0.3'/><circle cx='180' cy='90' r='2' fill='%23ede3ce' opacity='0.2'/><circle cx='220' cy='95' r='2' fill='%23ede3ce' opacity='0.2'/></svg>");
+    background-size: cover;
+  }
+  .room .pull-quote{
+    grid-column: 1 / -1;
+    margin-top: 6vh;
+    padding: 4vh 0;
+    border-top: 1px solid var(--mx-line);
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.4vw, 32px);
+    color: var(--mx-cream);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+  .room .pull-quote .cn{
+    display: block;
+    font-style: normal;
+    color: var(--mx-gold);
+    font-size: 0.6em;
+    margin-top: 2vh;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─────────── SOMMELIER ─────────── */
+  .sommelier{
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(31,58,44,0.4) 0%, transparent 60%),
+      var(--mx-ink-deep);
+    padding: 14vh 6vw;
+  }
+  .sommelier .intro{
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 8vh;
+  }
+  .sommelier h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.05;
+    margin: 2vh 0 3vh;
+  }
+  .sommelier h2 .cn{
+    display: block;
+    font-style: normal;
+    color: var(--mx-gold);
+    font-size: 0.45em;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5vh;
+  }
+  .sommelier .intro p{
+    color: var(--mx-paper);
+    font-size: 18px;
+  }
+  .panel{
+    max-width: 820px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, var(--mx-ink-soft) 0%, var(--mx-ink-mid) 100%);
+    border: 1px solid var(--mx-line);
+    padding: 5vh 5vw;
+    position: relative;
+  }
+  .panel::before, .panel::after{
+    content:""; position: absolute; width: 24px; height: 24px;
+    border: 1px solid var(--mx-gold);
+  }
+  .panel::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .panel::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+
+  .panel .label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--mx-gold);
+    margin-bottom: 2vh;
+  }
+  .input-row{
+    display: flex;
+    border-bottom: 1px solid var(--mx-line);
+    padding-bottom: 12px;
+    margin-bottom: 3vh;
+    align-items: center;
+    gap: 12px;
+  }
+  .input-row .prefix{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--mx-gold);
+    font-size: 22px;
+  }
+  .panel input{
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--mx-cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    outline: none;
+    padding: 4px 0;
+  }
+  .panel input::placeholder{ color: var(--mx-gold-soft); font-style: italic; }
+
+  .moods{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4vh;
+  }
+  .mood{
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mx-paper);
+    background: transparent;
+    border: 1px solid var(--mx-line);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 240ms var(--mx-ease);
+  }
+  .mood:hover{ border-color: var(--mx-gold); color: var(--mx-gold-bright); }
+  .mood.active{ background: var(--mx-gold); color: var(--mx-ink-deep); border-color: var(--mx-gold); }
+
+  .response{
+    min-height: 200px;
+    padding-top: 3vh;
+    border-top: 1px solid var(--mx-line);
+    opacity: 0;
+    transition: opacity 800ms var(--mx-ease);
+  }
+  .response.shown{ opacity: 1; }
+  .response .field{ margin-bottom: 3vh; }
+  .response .field-label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mx-gold);
+    margin-bottom: 12px;
+  }
+  .response .tea-name{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--mx-cream);
+    line-height: 1.2;
+  }
+  .response .tea-name .cn{
+    display: inline-block;
+    font-style: normal;
+    color: var(--mx-gold);
+    margin-left: 12px;
+    font-size: 0.85em;
+  }
+  .response .field-body{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: var(--mx-paper);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .response .field-body em{ color: var(--mx-gold-bright); font-style: italic; }
+  .response .citation{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--mx-gold-soft);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ─────────── MENU ─────────── */
+  .menu{
+    background: var(--mx-ink-mid);
+    padding: 14vh 6vw;
+  }
+  .menu .header{
+    text-align: center;
+    margin-bottom: 10vh;
+  }
+  .menu h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(40px, 5vw, 72px);
+    margin: 2vh 0;
+  }
+  .menu h2 .cn{
+    display: block;
+    font-style: normal;
+    color: var(--mx-gold);
+    font-size: 0.45em;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5vh;
+  }
+  .menu .header p{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--mx-paper);
+    max-width: 520px;
+    margin: 0 auto;
+    font-size: 18px;
+  }
+  .menu-list{
+    max-width: 880px;
+    margin: 0 auto;
+    list-style: none;
+    padding: 0;
+  }
+  .menu-item{
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 32px;
+    padding: 5vh 0;
+    border-bottom: 1px solid var(--mx-line);
+    align-items: baseline;
+    transition: background 400ms var(--mx-ease);
+  }
+  .menu-item:hover{ background: rgba(200,163,92,0.02); }
+  .menu-item .num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--mx-gold);
+  }
+  .menu-item .name{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--mx-cream);
+    line-height: 1.15;
+  }
+  .menu-item .name .cn{
+    display: block;
+    font-style: normal;
+    color: var(--mx-gold);
+    font-size: 0.55em;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+  .menu-item .note{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--mx-paper);
+    line-height: 1.6;
+    margin-top: 8px;
+    max-width: 540px;
+    font-weight: 300;
+  }
+  .menu-item .price{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--mx-gold-bright);
+    white-space: nowrap;
+    font-style: italic;
+  }
+  @media (max-width: 720px){
+    .menu-item{ grid-template-columns: 40px 1fr; }
+    .menu-item .price{ grid-column: 2; margin-top: 6px; }
+  }
+
+  /* ─────────── RESERVATIONS ─────────── */
+  .reservations{
+    background:
+      radial-gradient(ellipse at 70% 80%, rgba(31,58,44,0.3) 0%, transparent 60%),
+      var(--mx-ink-deep);
+    padding: 14vh 6vw 6vh;
+  }
+  .reservations .header{
+    text-align: center;
+    margin-bottom: 8vh;
+  }
+  .reservations h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(40px, 5vw, 72px);
+    margin: 2vh 0;
+  }
+  .reservations h2 .cn{
+    display: block;
+    font-style: normal;
+    color: var(--mx-gold);
+    font-size: 0.45em;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5vh;
+  }
+  .booking{
+    max-width: 760px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, var(--mx-ink-soft) 0%, var(--mx-ink-mid) 100%);
+    border: 1px solid var(--mx-line);
+    padding: 6vh 5vw;
+    position: relative;
+  }
+  .booking::before, .booking::after{
+    content:""; position: absolute; width: 24px; height: 24px;
+    border: 1px solid var(--mx-gold);
+  }
+  .booking::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .booking::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+
+  .booking .row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    margin-bottom: 4vh;
+  }
+  .booking .field-block label{
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mx-gold);
+    margin-bottom: 14px;
+  }
+  .booking .field-block .value{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--mx-cream);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--mx-line);
+    cursor: pointer;
+    transition: border-color 300ms var(--mx-ease);
+    user-select: none;
+  }
+  .booking .field-block .value:hover{ border-color: var(--mx-gold); }
+  .booking .field-block .value .small{ font-size: 14px; color: var(--mx-gold-soft); margin-left: 8px; }
+
+  .ritual{
+    margin-bottom: 5vh;
+  }
+  .ritual-options{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .ritual-opt{
+    padding: 18px 14px;
+    border: 1px solid var(--mx-line);
+    cursor: pointer;
+    transition: all 300ms var(--mx-ease);
+    text-align: center;
+  }
+  .ritual-opt:hover{ border-color: var(--mx-gold); }
+  .ritual-opt.active{ border-color: var(--mx-gold); background: rgba(200,163,92,0.06); }
+  .ritual-opt .dur{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--mx-gold);
+    letter-spacing: 0.2em;
+  }
+  .ritual-opt .ttl{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--mx-cream);
+    margin: 8px 0 4px;
+  }
+  .ritual-opt .sub{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--mx-paper);
+  }
+
+  .reserve-btn{
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--mx-gold);
+    color: var(--mx-gold);
+    padding: 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 400ms var(--mx-ease);
+    margin-top: 2vh;
+  }
+  .reserve-btn:hover{
+    background: var(--mx-gold);
+    color: var(--mx-ink-deep);
+    letter-spacing: 0.5em;
+  }
+
+  /* ─────────── FOOTER ─────────── */
+  footer{
+    padding: 8vh 6vw 4vh;
+    background: var(--mx-ink-deep);
+    border-top: 1px solid var(--mx-line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4vw;
+  }
+  footer .block .label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mx-gold);
+    margin-bottom: 18px;
+  }
+  footer .block .lines{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--mx-paper);
+    line-height: 1.7;
+  }
+  footer .block .lines .cn{
+    font-style: normal;
+    color: var(--mx-cream);
+    font-size: 16px;
+  }
+  footer .signature{
+    grid-column: 1 / -1;
+    margin-top: 6vh;
+    padding-top: 4vh;
+    border-top: 1px solid var(--mx-line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2vh;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mx-gold-soft);
+  }
+  footer .signature .seal{ color: var(--mx-gold); }
+
+  /* Reveal on scroll */
+  .reveal{
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.4s var(--mx-ease), transform 1.4s var(--mx-ease);
+  }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  /* Date popover */
+  .popover{
+    position: absolute;
+    background: var(--mx-ink-deep);
+    border: 1px solid var(--mx-gold);
+    padding: 18px;
+    margin-top: 8px;
+    z-index: 50;
+    min-width: 240px;
+    display: none;
+  }
+  .popover.shown{ display: block; }
+  .popover .row-pop{
+    display: flex; justify-content: space-between; gap: 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--mx-paper);
+    transition: background 200ms var(--mx-ease);
+  }
+  .popover .row-pop:hover{ background: rgba(200,163,92,0.08); color: var(--mx-cream); }
+
+  @media (max-width: 820px){
+    .mountain{ grid-template-columns: 1fr; }
+    .room .grid{ grid-template-columns: 1fr; grid-template-rows: auto; }
+    .frame-1{ grid-row: auto; aspect-ratio: 4/5; }
+    .frame-2, .frame-3{ aspect-ratio: 4/3; }
+    .booking .row{ grid-template-columns: 1fr; }
+    .ritual-options{ grid-template-columns: 1fr; }
+    footer{ grid-template-columns: 1fr; gap: 5vh; }
+  }
+</style>
+</head>
+<body>
+
+<a class="back-to-reel" href="../">← back to reel</a>
+
+<!-- ────────── 1. HERO ────────── -->
+<section class="hero">
+  <div class="micro">opens spring 2027 · mayfair</div>
+  <h1 class="title-cn cn">明溪</h1>
+  <div class="rule"></div>
+  <p class="title-en">a tea house, in conversation with London</p>
+  <div class="tag-line micro">#03 · mingxi</div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ────────── 2. THE MOUNTAIN ────────── -->
+<section class="mountain">
+  <div class="visual reveal"></div>
+  <div class="copy reveal">
+    <span class="micro">i. origin</span>
+    <h2><span class="cn">武夷之源</span><em>Leaves harvested at dawn,</em><br>sliced by mist.</h2>
+    <p>
+      Our Lao Cong Shui Xian grows on a single ridge of Wuyi mountain in
+      northern Fujian. The bushes are old — <span class="accent">two hundred years
+      and counting</span> — their roots threaded through volcanic rock that lends
+      the leaves a mineral character no garden can imitate.
+    </p>
+    <p>
+      Picking begins at five in the morning, before the sun lifts the dew.
+      Each pluck is two leaves and a bud, no more. The harvest is brief,
+      eleven days a year, and the mist on the slope decides everything.
+    </p>
+    <div class="footnote">武夷山 · Wuyi · 27.7°N, 117.7°E · alt. 650m</div>
+  </div>
+</section>
+
+<!-- ────────── 3. THE ROOM ────────── -->
+<section class="room">
+  <div class="header reveal">
+    <h2><span class="cn">明溪之室</span><em>The Room</em></h2>
+    <p>
+      Chinese hardwood meets Soane Foundation moulding. Two cultures
+      touching, neither apologizing — a Mayfair townhouse remembered
+      through the grammar of a Suzhou study.
+    </p>
+  </div>
+  <div class="grid">
+    <div class="frame frame-1 reveal">
+      <div class="art"></div>
+      <div class="caption">i · the tasting hall</div>
+    </div>
+    <div class="frame frame-2 reveal">
+      <div class="art"></div>
+      <div class="caption">ii · ante-room</div>
+    </div>
+    <div class="frame frame-3 reveal">
+      <div class="art"></div>
+      <div class="caption">iii · brewing bar</div>
+    </div>
+    <div class="pull-quote reveal">
+      "We did not want a Chinese room in London.<br>We wanted a London room that listens in Chinese."
+      <span class="cn">— 设计手记, 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── 4. THE SOMMELIER ────────── -->
+<section class="sommelier">
+  <div class="intro reveal">
+    <span class="micro">iv. the sommelier</span>
+    <h2><span class="cn">问茶</span><em>Tell me how you arrive,</em><br>and I will choose your cup.</h2>
+    <p>
+      The sommelier is part librarian, part doctor, part poet. Describe
+      your state of mind tonight — a mood, a fatigue, a hope — and a tea,
+      a ritual, and a reason will be prepared for you.
+    </p>
+  </div>
+
+  <div class="panel reveal">
+    <div class="label">tonight, i feel —</div>
+    <div class="input-row">
+      <span class="prefix">·</span>
+      <input id="mood-input" type="text" placeholder="describe in your own words, or choose below…" readonly>
+    </div>
+    <div class="moods">
+      <button class="mood" data-mood="scattered">scattered, post-flight</button>
+      <button class="mood" data-mood="anxious">anxious before a meeting</button>
+      <button class="mood" data-mood="tender">tender after hard news</button>
+      <button class="mood" data-mood="sharp">sharp, need to think</button>
+      <button class="mood" data-mood="celebratory">quietly celebratory</button>
+      <button class="mood" data-mood="cold">cold to the bone</button>
+    </div>
+
+    <div id="response" class="response">
+      <div class="field">
+        <div class="field-label">the tea</div>
+        <div class="tea-name" id="tea-name"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">the ritual</div>
+        <div class="field-body" id="ritual-body"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">the reason</div>
+        <div class="field-body" id="reason-body"></div>
+        <span class="citation" id="citation"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── 5. THE MENU ────────── -->
+<section class="menu">
+  <div class="header reveal">
+    <span class="micro">v. the menu</span>
+    <h2><span class="cn">茶单</span><em>Twelve teas, twelve weathers.</em></h2>
+    <p>Every cup is poured by hand; every leaf has a season, a mountain, and an hour at which it is best.</p>
+  </div>
+  <ul class="menu-list">
+    <li class="menu-item reveal">
+      <span class="num">01</span>
+      <div>
+        <div class="name"><span class="cn">老丛水仙</span><em>Lao Cong Shui Xian</em></div>
+        <div class="note">A Wuyi rock oolong from two-hundred-year bushes. Wet slate after rain, dark honey on the tongue, a long mineral exhale.</div>
+      </div>
+      <span class="price">£42 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">02</span>
+      <div>
+        <div class="name"><span class="cn">明前龙井</span><em>Pre-Qingming Longjing</em></div>
+        <div class="note">Picked the week before April rains in West Lake. Fresh chestnut, blanched almond, the green smell of a library window left open.</div>
+      </div>
+      <span class="price">£36 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">03</span>
+      <div>
+        <div class="name"><span class="cn">凤凰单丛 · 蜜兰香</span><em>Mi Lan Xiang Dancong</em></div>
+        <div class="note">From a single tree on Phoenix Mountain. Orchid, lychee, the faintest smoke at the finish — a tea pretending to be a perfume.</div>
+      </div>
+      <span class="price">£48 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">04</span>
+      <div>
+        <div class="name"><span class="cn">正山小种</span><em>Lapsang Souchong, unsmoked</em></div>
+        <div class="note">The original — before the world demanded smoke. Pine sap, dried longan, the warmth of a wool coat coming in from rain.</div>
+      </div>
+      <span class="price">£32 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">05</span>
+      <div>
+        <div class="name"><span class="cn">白毫银针</span><em>Bai Hao Yin Zhen</em></div>
+        <div class="note">Silver-needle white from Fuding. Cool cucumber, melon rind, the colour of a winter sky just before snow. A tea for thinking.</div>
+      </div>
+      <span class="price">£44 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">06</span>
+      <div>
+        <div class="name"><span class="cn">月光白</span><em>Yueguang Bai</em></div>
+        <div class="note">Yunnan moonlight white, withered overnight under a full moon. Apricot kernel, beeswax, the sweetness of a child's hair after a bath.</div>
+      </div>
+      <span class="price">£40 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">07</span>
+      <div>
+        <div class="name"><span class="cn">武夷大红袍</span><em>Da Hong Pao</em></div>
+        <div class="note">The Emperor's robe. Roasted chestnut, oxidised rose, struck flint. Drink it slowly; it will follow you for an hour.</div>
+      </div>
+      <span class="price">£54 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">08</span>
+      <div>
+        <div class="name"><span class="cn">茉莉银针</span><em>Mo Li Yin Zhen</em></div>
+        <div class="note">Silver-needle white scented with seven layers of fresh jasmine over three nights. The room smells of August before you finish the first cup.</div>
+      </div>
+      <span class="price">£38 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">09</span>
+      <div>
+        <div class="name"><span class="cn">古树普洱 · 2008</span><em>Gushu Sheng Puer, 2008</em></div>
+        <div class="note">Raw puer from ancient Bulang trees, aged eighteen years in Kunming. Cedar, dried plum, leather; bitter then, sweet now.</div>
+      </div>
+      <span class="price">£62 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">10</span>
+      <div>
+        <div class="name"><span class="cn">熟普 · 宫廷</span><em>Palace-grade Shou Puer</em></div>
+        <div class="note">Wet-piled and rested ten years. Walnut shell, damp earth, a long warmth. A tea to drink when the river outside is the colour of slate.</div>
+      </div>
+      <span class="price">£36 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">11</span>
+      <div>
+        <div class="name"><span class="cn">东方美人</span><em>Oriental Beauty</em></div>
+        <div class="note">A Taiwanese oolong bitten by leafhoppers before harvest — the plant's defense becomes our honey. Muscatel, ripe peach, the gold of late afternoon.</div>
+      </div>
+      <span class="price">£46 / pot</span>
+    </li>
+    <li class="menu-item reveal">
+      <span class="num">12</span>
+      <div>
+        <div class="name"><span class="cn">明溪秘藏</span><em>Mingxi Reserve</em></div>
+        <div class="note">A house blend, kept behind the bar. Three rock oolongs and a single needle of moonlight white. Asked for, not advertised.</div>
+      </div>
+      <span class="price">on request</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ────────── 6. RESERVATIONS ────────── -->
+<section class="reservations">
+  <div class="header reveal">
+    <span class="micro">vi. reservations</span>
+    <h2><span class="cn">订位</span><em>A seat at the bar,</em><br>or a quiet hour upstairs.</h2>
+  </div>
+
+  <div class="booking reveal">
+    <div class="row">
+      <div class="field-block" style="position:relative">
+        <label>date</label>
+        <div class="value" id="date-value" data-target="date">Friday, 12 March 2027 <span class="small">↓</span></div>
+        <div class="popover" id="date-popover">
+          <div class="row-pop" data-val="Thursday, 11 March 2027"><span>Thu</span><span>11 Mar</span></div>
+          <div class="row-pop" data-val="Friday, 12 March 2027"><span>Fri</span><span>12 Mar</span></div>
+          <div class="row-pop" data-val="Saturday, 13 March 2027"><span>Sat</span><span>13 Mar</span></div>
+          <div class="row-pop" data-val="Sunday, 14 March 2027"><span>Sun</span><span>14 Mar</span></div>
+          <div class="row-pop" data-val="Monday, 15 March 2027"><span>Mon</span><span>15 Mar</span></div>
+        </div>
+      </div>
+      <div class="field-block" style="position:relative">
+        <label>party</label>
+        <div class="value" id="party-value" data-target="party">Two guests <span class="small">↓</span></div>
+        <div class="popover" id="party-popover">
+          <div class="row-pop" data-val="One guest"><span>One</span><span>·</span></div>
+          <div class="row-pop" data-val="Two guests"><span>Two</span><span>··</span></div>
+          <div class="row-pop" data-val="Three guests"><span>Three</span><span>···</span></div>
+          <div class="row-pop" data-val="Four guests"><span>Four</span><span>····</span></div>
+          <div class="row-pop" data-val="A private room (5–8)"><span>5–8</span><span>private</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ritual">
+      <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--mx-gold);">ritual length</label>
+      <div class="ritual-options">
+        <div class="ritual-opt" data-ritual="short">
+          <div class="dur">45 MIN</div>
+          <div class="ttl">First Steeping</div>
+          <div class="sub">one tea, three pours</div>
+        </div>
+        <div class="ritual-opt active" data-ritual="standard">
+          <div class="dur">90 MIN</div>
+          <div class="ttl">A Conversation</div>
+          <div class="sub">two teas, full ceremony</div>
+        </div>
+        <div class="ritual-opt" data-ritual="long">
+          <div class="dur">2H 30</div>
+          <div class="ttl">Slow Evening</div>
+          <div class="sub">tasting flight & small dishes</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="reserve-btn">Request a Seat · 订位</button>
+  </div>
+</section>
+
+<!-- ────────── FOOTER ────────── -->
+<footer>
+  <div class="block">
+    <div class="label">address</div>
+    <div class="lines">
+      <span class="cn">明溪</span> · Mingxi<br>
+      14 Mount Street<br>
+      Mayfair, London W1K<br>
+      United Kingdom
+    </div>
+  </div>
+  <div class="block">
+    <div class="label">地址</div>
+    <div class="lines">
+      <span class="cn">明溪茶馆</span><br>
+      <span class="cn">伦敦梅菲尔区</span><br>
+      <span class="cn">芒特街 14 号</span><br>
+      W1K · 英国
+    </div>
+  </div>
+  <div class="block">
+    <div class="label">opening</div>
+    <div class="lines">
+      Spring · 2027<br>
+      Tuesday to Sunday<br>
+      14:00 — late<br>
+      <span class="cn">每周二至周日</span>
+    </div>
+  </div>
+  <div class="signature">
+    <span>明溪 · est. 2027 · 武夷 → mayfair</span>
+    <span class="seal">— globsense reel #03 —</span>
+  </div>
+</footer>
+
+<script>
+/* ── Sommelier switch table ── */
+const sommelier = {
+  scattered: {
+    tea: { en: "Lao Cong Shui Xian", cn: "老丛水仙" },
+    ritual: "Pour the first steep but do not drink it. <em>Inhale, then set the cup aside for two minutes.</em> The leaves are loud after travel; let them speak before you answer. Drink slowly from the second pour. Three small sips, then breathe.",
+    reason: "The deep mineral note of rock oolong grounds nervous-system arousal — the body reads it as <em>stillness from below</em>. After flight, the head is busy and the body is unconvinced of its own arrival; mineral sweetness convinces it.",
+    citation: "— after Lu Yu, 茶经 · ch. 6"
+  },
+  anxious: {
+    tea: { en: "Bai Hao Yin Zhen", cn: "白毫银针" },
+    ritual: "Brew cool — water rested to 78°C, not boiling. <em>One leaf, one cup, no urgency.</em> Hold the cup with both hands until the warmth reaches the wrist. Then sip without thinking about the meeting yet.",
+    reason: "Silver needle's L-theanine load is among the highest of any white tea, paired with negligible bitterness — the nervous system reads it as <em>calm without dulling</em>. The body's argument with itself softens by a few decibels.",
+    citation: "— after Cai Xiang, 茶录 · north song"
+  },
+  tender: {
+    tea: { en: "Yueguang Bai", cn: "月光白" },
+    ritual: "Brew in a small porcelain pot, white interior. <em>Pour the first cup for someone who is not here.</em> Then pour your own. Do not stir, do not hurry. Apricot first, beeswax later; the tea has its own pace and it will sit with you.",
+    reason: "Moonlight white is withered slowly under a full moon — the leaf is, almost literally, a record of an unhurried night. Its sweetness is <em>quiet, not insistent</em>, which is the only kind of sweetness that helps when the news is fresh.",
+    citation: "— after Zhang Yuan, 茶录 · ming"
+  },
+  sharp: {
+    tea: { en: "Pre-Qingming Longjing", cn: "明前龙井" },
+    ritual: "Brew hot, drink fast. <em>Three cups in the first ten minutes</em>, then push the pot aside. The bright vegetal lift wakes the mind without the jaggedness of coffee; the second hour belongs to your work, not to the tea.",
+    reason: "Pre-Qingming Longjing is harvested before the spring rains dilute its amino acids — a chemical concentration of <em>green attention</em>. Lu Yu called it the tea of scholars; we call it the tea of unsent emails.",
+    citation: "— after Lu Yu, 茶经 · ch. 4"
+  },
+  celebratory: {
+    tea: { en: "Mi Lan Xiang Dancong", cn: "凤凰单丛 · 蜜兰香" },
+    ritual: "Brew in a gaiwan, twenty-second pours. <em>The first cup is loud; the third is the one to remember.</em> Pour for the table, lift slightly to anyone present, drink. The tea is generous and assumes you came to enjoy it.",
+    reason: "Single-tree Dancong unfolds in <em>distinct aromatic chapters</em> across seven steepings — orchid, lychee, honey, smoke. A celebration is best held by a tea that keeps offering a new sentence; this one does, for about forty minutes.",
+    citation: "— after Wang Xiang, 潮州工夫茶"
+  },
+  cold: {
+    tea: { en: "Da Hong Pao", cn: "武夷大红袍" },
+    ritual: "Boil the water hard. <em>Warm the empty pot for thirty seconds</em> before the leaves go in. Drink the first cup standing — the warmth should travel before the words do. Then sit, and a second cup, slowly.",
+    reason: "Heavily-roasted rock oolong carries a body-warming character traditional medicine calls <em>温</em> (warming) — verified by the obvious: the chest acknowledges it within a cup. London winters are an argument; Da Hong Pao is a reply.",
+    citation: "— after Tang dynasty 煮茶 commentary"
+  }
+};
+
+const moodBtns = document.querySelectorAll('.mood');
+const moodInput = document.getElementById('mood-input');
+const response = document.getElementById('response');
+const labels = {
+  scattered: "scattered, just off a long flight",
+  anxious: "anxious before a meeting",
+  tender: "tender after hard news",
+  sharp: "sharp — I need to think",
+  celebratory: "quietly celebratory",
+  cold: "cold to the bone"
+};
+
+moodBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    moodBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const mood = btn.dataset.mood;
+    moodInput.value = labels[mood];
+    const data = sommelier[mood];
+    response.classList.remove('shown');
+    setTimeout(() => {
+      document.getElementById('tea-name').innerHTML = `<em>${data.tea.en}</em><span class="cn">${data.tea.cn}</span>`;
+      document.getElementById('ritual-body').innerHTML = data.ritual;
+      document.getElementById('reason-body').innerHTML = data.reason;
+      document.getElementById('citation').textContent = data.citation;
+      response.classList.add('shown');
+    }, 200);
+  });
+});
+
+/* ── Reservation popovers ── */
+document.querySelectorAll('.value').forEach(v => {
+  v.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const target = v.dataset.target;
+    const pop = document.getElementById(`${target}-popover`);
+    document.querySelectorAll('.popover').forEach(p => { if (p !== pop) p.classList.remove('shown'); });
+    pop.classList.toggle('shown');
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.popover').forEach(p => p.classList.remove('shown'));
+});
+document.querySelectorAll('.popover .row-pop').forEach(r => {
+  r.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const pop = r.closest('.popover');
+    const target = pop.id.replace('-popover','');
+    document.getElementById(`${target}-value`).innerHTML = r.dataset.val + ' <span class="small">↓</span>';
+    pop.classList.remove('shown');
+  });
+});
+
+/* ── Ritual select ── */
+document.querySelectorAll('.ritual-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.querySelectorAll('.ritual-opt').forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+  });
+});
+
+/* ── Reserve confirmation ── */
+document.querySelector('.reserve-btn').addEventListener('click', function(){
+  this.textContent = 'Held · we will write to confirm · 已记';
+  this.style.background = 'var(--mx-gold)';
+  this.style.color = 'var(--mx-ink-deep)';
+});
+
+/* ── Scroll reveal ── */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
